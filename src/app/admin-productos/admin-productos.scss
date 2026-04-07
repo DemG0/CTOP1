@@ -1,0 +1,136 @@
+.wrapper {
+    padding-top: 25px;
+    display: flex;
+    justify-content: center; // Center the panel since it's single
+
+    .panel {
+        color: #fff;
+        border-radius: 8px;
+        background-color: rgba(39, 39, 42, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        box-shadow: 0 3px 3px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 900px; // Limit width for readability
+        margin: 0 30px;
+    }
+}
+
+h2,
+h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 30px 0;
+}
+
+.admin-form {
+    .form-row {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 150px;
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 4px;
+
+            &:focus {
+                border-color: #0251CF;
+                outline: none;
+                background: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        .error {
+            color: #EC253F;
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: 1px; // Align with inputs
+
+        button[type="submit"] {
+            background: #0251CF;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            height: 38px; // Match input height approx
+            margin-top: 24px; // Align with label offset
+
+            &:disabled {
+                background: #364153;
+                color: #9F9FA9;
+                cursor: not-allowed;
+            }
+
+            &:hover:not(:disabled) {
+                background: #023FA2;
+            }
+        }
+    }
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        color: #9F9FA9;
+        font-weight: normal;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sin-stock {
+        color: #EC253F;
+        font-weight: bold;
+    }
+
+    .btn-delete {
+        background: #EC253F;
+        color: white;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+
+        &:hover {
+            background: #C41C32;
+        }
+    }
+}

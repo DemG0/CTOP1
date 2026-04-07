@@ -1,0 +1,15 @@
+<div class="wrapper">
+    <h3>Lista de productos</h3>
+    <ng-container *ngIf="productos.length > 0">
+        <ul>
+            <li *ngFor="let producto of productos"[ngClass]="{'sin-stock': producto.stock === 0}" class="producto">
+                    {{producto.nombre}} - {{producto.precio}}€ - Stock: {{producto.stock}}
+                    <button (click)="addToCart.emit(producto)"
+                            [disabled]="producto.stock === 0">
+                        Agregar al carrito
+                    </button>
+            </li>
+        </ul>
+    </ng-container>
+    <p *ngIf="productos.length === 0">Sin productos disponibles</p>
+</div>

@@ -1,0 +1,19 @@
+<div class="wrapper">
+  
+  <!-- PRODUCTOS (izquierda) -->
+  <div class="panel panel-productos">
+    <app-listado-productos
+      [productos]="productos" 
+      (addToCart)="onAddToCart($event)">
+    </app-listado-productos>
+  </div>
+  
+  <!-- CARRITO (derecha) -->
+  <div class="panel panel-carrito">
+    <app-carrito-compra 
+      [carrito]="carrito"
+      (removeFromCart)="onRemoveFromCart($event)">
+    </app-carrito-compra>
+  </div>
+  
+</div>

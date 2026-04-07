@@ -1,0 +1,71 @@
+<div class="wrapper">
+  <div class="panel">
+    <h2>Administración de Productos</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="admin-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" formControlName="nombre">
+          <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="error">
+            <small *ngIf="form.get('nombre')?.errors?.['required']">Obligatorio</small>
+            <small *ngIf="form.get('nombre')?.errors?.['minlength']">Mínimo 3 caracteres</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Precio</label>
+          <input type="number" formControlName="precio">
+          <div *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched" class="error">
+            <small *ngIf="form.get('precio')?.errors?.['required']">Obligatorio</small>
+            <small *ngIf="form.get('precio')?.errors?.['min']">Mayor que 0</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" formControlName="stock">
+          <div *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched" class="error">
+            <small *ngIf="form.get('stock')?.errors?.['required']">Obligatorio</small>
+            <small *ngIf="form.get('stock')?.errors?.['min']">No negativo</small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="form.invalid">Añadir</button>
+        </div>
+      </div>
+    </form>
+
+    <hr>
+
+    <h3>Listado de productos actuales</h3>
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of productos">
+          <td>{{p.id}}</td>
+          <td>{{p.nombre}}</td>
+          <td>{{p.precio}} €</td>
+          <td>
+            <span [class.sin-stock]="p.stock === 0">{{p.stock}}</span>
+          </td>
+          <td>
+            <button (click)="deleteProducto(p.id)" class="btn-delete">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="productos.length === 0">
+          <td colspan="5">No hay productos en el catálogo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

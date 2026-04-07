@@ -1,0 +1,37 @@
+.sin-stock {
+    color: #EC253F;
+    font-style: italic ;
+}
+.producto {
+    border-bottom: 1px solid #9F9FA9;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    button {
+    padding: 8px 16px;
+    background: #0251CF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin-left: 16px;
+    margin-right: 30px;
+    cursor: pointer;
+    
+        &:hover {
+        background: #023FA2;
+        transition: 0.1s;
+        }
+        
+        &[disabled] {
+        color: #9F9FA9;
+        background: #364153;
+        cursor: not-allowed;
+        } 
+    }
+}
